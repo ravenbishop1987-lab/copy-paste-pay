@@ -1,0 +1,3 @@
+name = "mark-lead-capture"
+main = "lead.js"
+compatibility_date = "2026-01-01"
