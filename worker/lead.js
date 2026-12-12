@@ -2,9 +2,21 @@
 // Secrets (set in Cloudflare, never in this file):
 //   SYSTEME_API_KEY  - your systeme.io public API key
 // Optional variables:
-//   SYSTEME_TAG_ID   - tag ID to apply to every new lead
+//   SYSTEME_TAG_ID   - tag to apply to every new lead: its numeric ID or its exact name (e.g. mmai-free-chapter)
 //   ALLOWED_ORIGINS  - comma-separated site origins allowed to call this Worker
 const API = "https://api.systeme.io/api";
+
+// Accepts a numeric tag ID, or a tag name which is looked up in systeme.io.
+async function resolveTagId(value, headers) {
+  const v = String(value).trim();
+  if (/^\d+$/.test(v)) return Number(v);
+  const r = await fetch(`${API}/tags?limit=100`, { headers });
+  if (!r.ok) return null;
+  const j = await r.json();
+  const list = j.items || j["hydra:member"] || [];
+  const t = list.find((x) => String(x.name).toLowerCase() === v.toLowerCase());
+  return t ? Number(t.id) : null;
+}
 
 export default {
   async fetch(request, env) {
@@ -43,10 +55,16 @@ export default {
         return reply(502, { error: "Upstream error" });
       }
       if (res.ok && env.SYSTEME_TAG_ID) {
-        const c = await res.json();
-        await fetch(`${API}/contacts/${c.id}/tags`, {
-          method: "POST", headers, body: JSON.stringify({ tagId: Number(env.SYSTEME_TAG_ID) }),
-        });
+        // Tagging is best-effort: the lead is already saved even if this part fails.
+        try {
+          const c = await res.json();
+          const tagId = await resolveTagId(env.SYSTEME_TAG_ID, headers);
+          if (tagId) {
+            await fetch(`${API}/contacts/${c.id}/tags`, { method: "POST", headers, body: JSON.stringify({ tagId }) });
+          } else {
+            console.error("Tag not found:", env.SYSTEME_TAG_ID);
+          }
+        } catch (e) { console.error("tagging failed", e); }
       }
       return reply(200, { ok: true });
     } catch (e) {
