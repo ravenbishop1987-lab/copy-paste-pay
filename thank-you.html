@@ -18,6 +18,7 @@
   .check{width:68px;height:68px;border-radius:50%;background:var(--red);display:grid;place-items:center;margin:0 auto 18px;font-size:34px;font-weight:800}
   h1{font-size:clamp(2rem,5vw,3rem);line-height:1.1;margin:0 0 12px;letter-spacing:-.5px}
   .hero p{color:#d2cccc;font-size:1.1rem;max-width:30em;margin:0 auto}
+  .box + .box{margin-top:18px}
   .box{background:#fff;border:1px solid var(--line);border-top:4px solid var(--red);border-radius:14px;padding:26px;margin:-28px auto 0;position:relative;box-shadow:0 12px 32px rgba(13,13,15,.10);text-align:center}
   .box h2{margin:0 0 6px}.box p{color:var(--muted);margin:0 0 18px}
   .cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
@@ -32,10 +33,15 @@
 <div class="hero"><div class="wrap">
   <div class="check">✓</div>
   <h1>You're in. Thanks!</h1>
-  <p>I got your email and I'll reach out personally with the details. Keep an eye on your inbox, and check spam or promotions just in case.</p>
+  <p>Here's your free report right now. I'll also email you the details, so keep an eye on your inbox and check spam or promotions just in case.</p>
 </div></div>
 <div class="wrap">
   <div class="box">
+    <h2>Your free report</h2>
+    <p>How copy &amp; paste ads work, what's included, the price, and what to expect. A few minutes to read.</p>
+    <div class="cta"><a class="btn btn-call" href="/report.html">Read the Free Report</a></div>
+  </div>
+  <div class="box" style="margin-top:18px">
     <h2>Want answers right now?</h2>
     <p>Don't wait on email. Call or text me and I'll walk you through how it works.</p>
     <div class="cta">
