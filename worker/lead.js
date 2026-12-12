@@ -20,7 +20,7 @@ async function resolveTagId(value, headers) {
 
 export default {
   async fetch(request, env) {
-    const allowed = (env.ALLOWED_ORIGINS || "https://1-304-919-5044.com,https://www.1-304-919-5044.com")
+    const allowed = (env.ALLOWED_ORIGINS || "https://1-304-919-5044.com,https://www.1-304-919-5044.com,http://1-304-919-5044.com,http://www.1-304-919-5044.com")
       .split(",").map((s) => s.trim());
     const origin = request.headers.get("Origin") || "";
     const cors = {
